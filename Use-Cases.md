@@ -36,3 +36,14 @@ Step 4: User answers that they would like to generate an UML
 a. System prompts for output directory of UML
 b. User enters output directory
 Resume Basic Flow at Step 5
+
+Alternate Flow 2:
+
+Step 0: User fills out config.yaml with:
+a. directory tag: indicating the path to the files to run checks on
+b. checks tag: indicates which checks to run
+Step 1. System prompts user with a list of checks they can perform
+Step 2. User selects checks they would like to perform
+Step 3. System prompts user if they would like to generate a UML
+Step 4. User selects whether they would like to generate a UML
+Resume Basic Flow at Step 7
