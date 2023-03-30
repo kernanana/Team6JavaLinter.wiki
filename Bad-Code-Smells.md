@@ -47,20 +47,16 @@ All Test Cases in PresentationTests
 The SourceStringReaderCreator is an extremely lazy class where its class is responsible for one method one line long; it is one less method call away from being the speculative generality code smell. The class is rarely used (its method is called once), is not responsible for anything, and does not have anything planned for it as a result of ambitious design – it ends up cluttering the readability and operating memory of the code instead.
 
 ###### Before refactoring snippet:
-Lazy Class
 
 ![smell9](https://user-images.githubusercontent.com/84500350/228919632-c9f19f63-0c7a-4629-9188-81bbcf6df882.PNG)
 
-Client calling Lazy Class
+###### Client calling Lazy Class:
 
 ![clientsmell9](https://user-images.githubusercontent.com/84500350/228919649-bcb86dbe-2cc3-46fe-8852-81e08bd98520.PNG)
 
-After refactoring snippet:
+###### After refactoring snippet:
 
 ![solution9](https://user-images.githubusercontent.com/84500350/228920423-8ca9cb9c-b81b-4071-afdf-563c12cf054c.PNG)
-
-Inline Class: Lazy Class is collapsed into its Caller
-
 
 Solution:
 By collapsing the logic of SourceStringReaderCreator into PlantUMLSourceStringReader, we are using the Inline Class solution to address this Lazy Class. The original SourceStringReaderCreator has been deleted to free up operating memory on the running machine and bandwidth in the mind of the developer.
