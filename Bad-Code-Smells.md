@@ -3,10 +3,10 @@
 ###### Description
 The method ‘autocorrect()’ in NamingConventionAutoCorrect has a long list of parameters as inputs. 
 ###### Before refactoring snippet:
-![Smell7](https://user-images.githubusercontent.com/84500350/228915038-821fa5ff-5d3d-4be6-b2b4-2f176cc77eb5.png)
+![Smell7](https://user-images.githubusercontent.com/84500350/228916096-adaac440-1dec-4719-add4-c5446c94cd30.png)
 
 ###### After refactoring snippet:
-![solution7](https://user-images.githubusercontent.com/84500350/228915148-ca5bb584-66ed-4db8-b5fb-1b6fcd7269f6.png)
+![solution7](https://user-images.githubusercontent.com/84500350/228916236-1830ccc6-1764-4000-b756-894f65412180.png)
 
 ###### Solution:
 The initial parameter list for autocorrect() was made up of too many disparate subparts that were related by being bad names that needed to be changed. These subparts could be combined into one object that preserved the data and could be managed all at once.
@@ -18,21 +18,27 @@ nothingToAutoCorrect()
 badClassNameToAutoCorrect()
 badFields_Methods_FINALs_Autocorrect()
 
-Bad Code Smell 8
-Description: the UserOptions and Presentation Information classes exhibit the ‘data class’ bad code smell with no only public variables and no methods.
-Before refactoring snippet:
-Presentation Information
+## Bad Code Smell 8
 
-After refactoring snippet:
+###### Description
+The UserOptions and Presentation Information classes exhibit the ‘data class’ bad code smell with no only public variables and no methods.
 
-Solution:
+###### Before refactoring snippet:
+![smell8](https://user-images.githubusercontent.com/84500350/228917845-25d7a960-1a25-4ddc-993f-c2248a662e55.PNG)
+
+###### After refactoring snippet:
+![solution8](https://user-images.githubusercontent.com/84500350/228918309-89d933da-da08-4097-93af-342e779909a2.PNG)
+
+###### Solution:
 Since ‘PresentationInformation’ is a data class with only fields with public access the remedy is to examine client usage patterns and make ‘PresentationInformation’ responsible for some of its behaviors. To do so, methods that use ‘PresentationInformation’ behavior were added as shown above. An example on how client usage was refactored is shown below. Additionally, public methods were converted into private methods with getters and setters to access this field data. Overall, this refactoring enforces higher cohesion and encapsulation in our code.
 
-Example of Client Refactoring
+####### Example of Client Refactoring
+![clientsmell8](https://user-images.githubusercontent.com/84500350/228918770-2fa15f88-c236-4520-b970-f5d708b88a5a.PNG)
 
-Is transformed into
+is transformed into
+![solution8](https://user-images.githubusercontent.com/84500350/228918747-0e755476-4ac7-4fe8-8224-9d0f51a25575.PNG)
 
-Test Cases:
+###### Test Cases:
 All Test Cases in PresentationTests
 
 Bad Code Smell 9
