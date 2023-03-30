@@ -1,3 +1,55 @@
-## Bad Code Smells And Solutions
+## Bad Code Smell 7
 
-###### Long Method Names
+###### Description
+The method ‘autocorrect()’ in NamingConventionAutoCorrect has a long list of parameters as inputs. 
+###### Before refactoring snippet:
+![Smell7](https://user-images.githubusercontent.com/84500350/228915038-821fa5ff-5d3d-4be6-b2b4-2f176cc77eb5.png)
+
+###### After refactoring snippet:
+![solution7](https://user-images.githubusercontent.com/84500350/228915148-ca5bb584-66ed-4db8-b5fb-1b6fcd7269f6.png)
+
+###### Solution:
+The initial parameter list for autocorrect() was made up of too many disparate subparts that were related by being bad names that needed to be changed. These subparts could be combined into one object that preserved the data and could be managed all at once.
+
+Instead of a long list of parameters, a single AutoCorrectDataHolder parameter replaces most of them – extra functionality was added to AutoCorrectDataHolder to prevent it from becoming a data class code smell. To keep functionality, classes will now need to load information in the AutoCorrectDataHolder before calling autocorrect(). 
+Test Cases:
+Test Cases in NamingConventionAutoCorrectTests:
+nothingToAutoCorrect()
+badClassNameToAutoCorrect()
+badFields_Methods_FINALs_Autocorrect()
+
+Bad Code Smell 8
+Description: the UserOptions and Presentation Information classes exhibit the ‘data class’ bad code smell with no only public variables and no methods.
+Before refactoring snippet:
+Presentation Information
+
+After refactoring snippet:
+
+Solution:
+Since ‘PresentationInformation’ is a data class with only fields with public access the remedy is to examine client usage patterns and make ‘PresentationInformation’ responsible for some of its behaviors. To do so, methods that use ‘PresentationInformation’ behavior were added as shown above. An example on how client usage was refactored is shown below. Additionally, public methods were converted into private methods with getters and setters to access this field data. Overall, this refactoring enforces higher cohesion and encapsulation in our code.
+
+Example of Client Refactoring
+
+Is transformed into
+
+Test Cases:
+All Test Cases in PresentationTests
+
+Bad Code Smell 9
+Description: the SourceStringReaderCreator is an extremely lazy class where its class is responsible for one method one line long; it is one less method call away from being the speculative generality code smell. The class is rarely used (its method is called once), is not responsible for anything, and does not have anything planned for it as a result of ambitious design – it ends up cluttering the readability and operating memory of the code instead.
+Before refactoring snippet:
+Lazy Class
+
+Client calling Lazy Class
+
+After refactoring snippet:
+
+Inline Class: Lazy Class is collapsed into its Caller
+
+
+Solution:
+By collapsing the logic of SourceStringReaderCreator into PlantUMLSourceStringReader, we are using the Inline Class solution to address this Lazy Class. The original SourceStringReaderCreator has been deleted to free up operating memory on the running machine and bandwidth in the mind of the developer.
+Test Cases:
+All Test Cases in UMLParserTest
+
+
