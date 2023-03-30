@@ -12,11 +12,12 @@ The method ‘autocorrect()’ in NamingConventionAutoCorrect has a long list of
 The initial parameter list for autocorrect() was made up of too many disparate subparts that were related by being bad names that needed to be changed. These subparts could be combined into one object that preserved the data and could be managed all at once.
 
 Instead of a long list of parameters, a single AutoCorrectDataHolder parameter replaces most of them – extra functionality was added to AutoCorrectDataHolder to prevent it from becoming a data class code smell. To keep functionality, classes will now need to load information in the AutoCorrectDataHolder before calling autocorrect(). 
-Test Cases:
+
+###### Test Cases
 Test Cases in NamingConventionAutoCorrectTests:
-nothingToAutoCorrect()
-badClassNameToAutoCorrect()
-badFields_Methods_FINALs_Autocorrect()
+- nothingToAutoCorrect()
+- badClassNameToAutoCorrect()
+- badFields_Methods_FINALs_Autocorrect()
 
 ## Bad Code Smell 8: Data Class
 
@@ -58,9 +59,10 @@ The SourceStringReaderCreator is an extremely lazy class where its class is resp
 
 ![solution9](https://user-images.githubusercontent.com/84500350/228920423-8ca9cb9c-b81b-4071-afdf-563c12cf054c.PNG)
 
-Solution:
+###### Solution
 By collapsing the logic of SourceStringReaderCreator into PlantUMLSourceStringReader, we are using the Inline Class solution to address this Lazy Class. The original SourceStringReaderCreator has been deleted to free up operating memory on the running machine and bandwidth in the mind of the developer.
-Test Cases:
+
+###### Test Cases
 All Test Cases in UMLParserTest
 
 
