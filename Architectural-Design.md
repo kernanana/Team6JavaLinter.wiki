@@ -6,7 +6,7 @@
 
 ## **Design Purpose**
 
-Based on the original intent of CSSE374, our linter is designed for the use of our client Dr. Yiji who is a professor of CSSE374 at Rose-Hulman Institute of Technology. In CSSE376, the goal is to refactor the codebase for readability and the work of future features easier. Our main goals will be to:
+Based on the original intent of CSSE374, our linter is designed for the use of our client Dr. Yiji who is a professor of CSSE374 at Rose-Hulman Institute of Technology. In CSSE375, the goal is to refactor the codebase for readability and the work of future features easier. Our main goals will be to:
 
 *   Refactor Bad Code Smells
     
