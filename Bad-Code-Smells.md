@@ -1,3 +1,35 @@
+## Bad Code Smell 1 - Shotgun Surgery  
+###### Description  
+The addition of new Linter checks required: 1. the new check class to be created, 2. the new check type to be added to the enumeration of check types, 3. the check to be added to the ConsoleUI to generate any user options, and 4. the check to be added to the list of checks in Main.
+
+###### Solution
+Since nothing could be done about having to add the new check class and its type to the enumeration, it was decided it would be best to remove any instances of check initialization from the Main class. Instead, all of the check initialization was moved to the ConsoleUI class since there was already some check setup being done in the class and it will prevent the developer from having to jump around to 4 different classes just to make a change to a check. In most instances, the developer will only have to modify 1 or 2 classes; however, if a new check is implemented the max will be 3 classes modified. 
+
+###### Test Cases  
+The existing test cases for the program ensure that the former functionality is still present.  
+
+## Bad Code Smell 2 - Inappropriate Intimacy
+###### Description 
+In some of our data classes that Kernan fixed, there were still some instances of inappropriate intimacy occurring by our checks. For instance, all of the checks would modify the internal data of the PresentationInformation class by accessing its public variables.
+
+###### Solution
+To fix the inappropriate intimacy, all public fields were changed to private to prevent any checks or other classes from inappropriately accessing them. Then to fix the issues caused by changing the fields to private, public methods such as passedCheck and addDisplayLine were added to the PresentationInformation class to allow the other classes to be able to have the same functionality. This also helps in diminishing Lazy Classes or Data Classes, though that was not the focus and intent of this refactoring.
+
+###### Test Cases  
+The existing test cases were modified to also utilize the newly created methods rather than directly accessing the fields in PresentationInformation, which proved the functionality to not have changed.
+
+## Bad Code Smell 3 - Data Clumps
+###### Description  
+There were multiple instances of data clumps occurring in our check methods. For instance all of the check methods contained the data clump of List<ClassAdapter> and UserOptions. Additionally the NamingConventionCheck class had data clumps involving bad name lists and maps. 
+
+###### Solution
+To correct the data clumps, the Extract Class strategy was used to encapsulate the large amounts of data being continually passed around. Specifically, a CheckData class for the checks was created containing the List<ClassAdapter> and UserOptions for the checks to use. Additionally, a BadNames class was extracted from the various lists of bad names to reduce the data clumps in the NamingConventionCheck.  
+
+###### Test Cases  
+The existing test cases were modified to account for the new CheckData and BadNames classes to ensure that the former functionality was maintained throughout the refactor.
+
+
+
 ## Bad Code Smell 7: Long Parameter List
 
 ###### Description
