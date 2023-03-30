@@ -1,4 +1,4 @@
-## Bad Code Smell 7
+## Bad Code Smell 7: Long Parameter List
 
 ###### Description
 The method ‘autocorrect()’ in NamingConventionAutoCorrect has a long list of parameters as inputs. 
@@ -18,7 +18,7 @@ nothingToAutoCorrect()
 badClassNameToAutoCorrect()
 badFields_Methods_FINALs_Autocorrect()
 
-## Bad Code Smell 8
+## Bad Code Smell 8: Data Class
 
 ###### Description
 The UserOptions and Presentation Information classes exhibit the ‘data class’ bad code smell with no only public variables and no methods.
@@ -32,23 +32,32 @@ The UserOptions and Presentation Information classes exhibit the ‘data class�
 ###### Solution:
 Since ‘PresentationInformation’ is a data class with only fields with public access the remedy is to examine client usage patterns and make ‘PresentationInformation’ responsible for some of its behaviors. To do so, methods that use ‘PresentationInformation’ behavior were added as shown above. An example on how client usage was refactored is shown below. Additionally, public methods were converted into private methods with getters and setters to access this field data. Overall, this refactoring enforces higher cohesion and encapsulation in our code.
 
-####### Example of Client Refactoring
+###### Example of Client Refactoring
 ![clientsmell8](https://user-images.githubusercontent.com/84500350/228918770-2fa15f88-c236-4520-b970-f5d708b88a5a.PNG)
 
 is transformed into
+
 ![solution8](https://user-images.githubusercontent.com/84500350/228918747-0e755476-4ac7-4fe8-8224-9d0f51a25575.PNG)
 
 ###### Test Cases:
 All Test Cases in PresentationTests
 
-Bad Code Smell 9
-Description: the SourceStringReaderCreator is an extremely lazy class where its class is responsible for one method one line long; it is one less method call away from being the speculative generality code smell. The class is rarely used (its method is called once), is not responsible for anything, and does not have anything planned for it as a result of ambitious design – it ends up cluttering the readability and operating memory of the code instead.
-Before refactoring snippet:
+## Bad Code Smell 9: Lazy Class
+###### Description
+The SourceStringReaderCreator is an extremely lazy class where its class is responsible for one method one line long; it is one less method call away from being the speculative generality code smell. The class is rarely used (its method is called once), is not responsible for anything, and does not have anything planned for it as a result of ambitious design – it ends up cluttering the readability and operating memory of the code instead.
+
+###### Before refactoring snippet:
 Lazy Class
+
+![smell9](https://user-images.githubusercontent.com/84500350/228919632-c9f19f63-0c7a-4629-9188-81bbcf6df882.PNG)
 
 Client calling Lazy Class
 
+![clientsmell9](https://user-images.githubusercontent.com/84500350/228919649-bcb86dbe-2cc3-46fe-8852-81e08bd98520.PNG)
+
 After refactoring snippet:
+
+![solution9](https://user-images.githubusercontent.com/84500350/228920423-8ca9cb9c-b81b-4071-afdf-563c12cf054c.PNG)
 
 Inline Class: Lazy Class is collapsed into its Caller
 
