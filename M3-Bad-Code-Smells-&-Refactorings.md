@@ -102,3 +102,10 @@ Asserts that were not necessary (not increasing code coverage) were removed sinc
 ###### After Refactoring
 ![AfterTooManyAsserts](https://user-images.githubusercontent.com/84500350/233452979-d94eae8b-4737-4a72-8e06-81c7a9aabbdc.PNG)
 ![AfterTooManyAsserts2](https://user-images.githubusercontent.com/84500350/233452935-87f51d8f-f2c5-499d-a618-079962791493.PNG)
+
+###### Test Cases
+Both existing and new tests in Singleton pattern tests:
+- EagerSingletonTest_hasPassedIsTrue
+- EagerSingletonTest_DisplayLineWhenFound
+- LazySingletonTest_hasPassedIsTrue
+- LazySingletonTest_DisplayLineWhenFound
