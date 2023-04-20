@@ -34,11 +34,24 @@ Extracting methods where the code duplication occurred fixed the problem. The JU
 ###### Test Cases  
 All relevant test cases still passed after the refactor.
 
+## Integration Test - Linter Class
+###### Description
+While the program had many tests for the individual tests, it did not have one for the Linter class itself. Thus an integration test was needed in order to test the Linter and all of the pieces it used.
+
+###### Code Snippet
+![image](https://user-images.githubusercontent.com/80486801/233321892-4b66972e-4078-47dd-9aa1-23dcb6872281.png)
+
 ## Bad Code Smell 3
-####### Description
+###### Description
 Proportionally, there are too many asserts in these Test Classes for their size. Upon failure, it will be difficult to tell the exact reason for the test's existence and will make readability difficult when refactoring.
 
 ###### Before Refactoring Snippet
 ![BeforeTooManyAsserts](https://user-images.githubusercontent.com/84500350/233450823-c6586a5a-6351-4968-83b2-1027a926a331.PNG)
 
+###### Solution
+Asserts that were not necessary (not increasing code coverage) were removed since they were cluttering readability. Asserts that were leftover were put into smaller, separate tests. By focusing on testing the most important functionality of a system and breaking tests into smaller, more focused tests, equal code coverage was achieved with fewer assertions.
+
+###### After Refactoring
+![AfterTooManyAsserts](https://user-images.githubusercontent.com/84500350/233452979-d94eae8b-4737-4a72-8e06-81c7a9aabbdc.PNG)
+![AfterTooManyAsserts2](https://user-images.githubusercontent.com/84500350/233452935-87f51d8f-f2c5-499d-a618-079962791493.PNG)
 
