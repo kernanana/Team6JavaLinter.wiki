@@ -110,12 +110,22 @@ Both existing and new tests in Singleton pattern tests:
 - LazySingletonTest_hasPassedIsTrue
 - LazySingletonTest_DisplayLineWhenFound
 
-## Test Refactor 4 - Invisible SetUp
+## Test Refactor 4 - Invisible Test Fixture
 ###### Description
-The setUpCheckData() method is used to give properties to the CheckData class without being readily viewable to the tester in case it fails. This makes it difficult to pinpoint where the testing could have gone wrong in case it is the CheckData class.
+The setUpCheckData() method is used to give properties to the CheckData class without being readily viewable to the tester in case it fails. The invisible setup instantiates variables that are not important for this test and fill it with too much information, but are needed to be for the code to compile.
 
 ###### Before Refactoring Snippet
 ![InvisibleSetUp](https://user-images.githubusercontent.com/84500350/233458218-2f4dd774-b357-4025-8411-d3061a3be12c.PNG)
+
+###### Solution
+A polymorphic call seam was introduced to get rid of the invisible set up. The seam was created by creating an interface called CheckDataInterface for the existing CheckData class so that a MockCheckData class could be used for testing. The parameters of checks were changed from CheckData to CheckDataInterface -- CheckData is used in production code, but MockCheckData is used for testing. The MockCheckData class handles the initialization of variables that was previously in the invisible set up.
+
+###### After Refactoring Original Snippet
+![AfterInvisibleSetUp](https://user-images.githubusercontent.com/84500350/233467037-35644d68-c2dd-4e7d-9903-55195dd7e40a.PNG)
+###### Refactoring to incorporate a Polymorphic Call Seam
+![PolymorphicCallSeam](https://user-images.githubusercontent.com/84500350/233467925-18102a42-e731-4031-b528-3539dc7c4d0e.PNG)
+###### Test Cases
+The existing test cases in ObserverPatternTests ensure that the former functionality is still present.  
 
 
 
