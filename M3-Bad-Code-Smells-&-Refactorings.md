@@ -12,4 +12,24 @@ Extract class will be used here to give the variables a legitimate home instead.
 ![AfterTempField](https://user-images.githubusercontent.com/84500350/233230869-6f824ce5-6f9d-4ad6-9071-b580b5246128.PNG)
 
 ###### Test Cases  
-The test cases still passed 
+The existing test cases in ObserverPatternTests ensure that the former functionality is still present.  
+
+
+
+## Bad Code Smell 2 - Code Duplication
+###### Description  
+Many tests in this project contained code duplication which bloats the code and makes it much longer than needed.
+
+###### Before Refactoring Snipped:
+![image](https://user-images.githubusercontent.com/80486801/233316728-43806005-bfca-4cc7-9102-5515043d48c4.png)
+![image](https://user-images.githubusercontent.com/80486801/233318976-31532586-8871-4a48-a526-110852a3390e.png)
+
+###### Solution
+Extracting methods where the code duplication occurred fixed the problem. The JUnit @BeforeEach annotation was also used to extract duplicated setup code from multiple tests.
+
+###### After Refactoring
+![image](https://user-images.githubusercontent.com/80486801/233318141-01610fe3-2e07-472a-94c3-84fe2019f352.png)
+![image](https://user-images.githubusercontent.com/80486801/233319103-75c88a1b-674f-4e7b-9ee8-abf81a0cf735.png)
+
+###### Test Cases  
+All relevant test cases still passed after the refactor.
