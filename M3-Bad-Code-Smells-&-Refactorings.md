@@ -34,6 +34,21 @@ Extracting methods where the code duplication occurred fixed the problem. The JU
 ###### Test Cases  
 All relevant test cases still passed after the refactor.
 
+## Bad Code Smell 3 - Long Methods
+###### Description   
+The PlantClassUMLParser had a few methods that were still quite long and doing quite more than they should have been.
+
+###### Before Refactoring Snipped:
+
+###### Solution
+ To remedy the long methods, numerous new methods were extracted out of the large parseUML method to ensure that the size of parseUML was small and only doing the one thing it needed to do: parse the UML.
+
+###### After Refactoring  
+
+###### Test Cases  
+ The existing test cases created for this milestone and previous ones ensured that the functionality of PlantClassUMLParser did not change.  
+
+
 ## Integration Test - Linter Class
 ###### Description
 While the program had many tests for the individual tests, it did not have one for the Linter class itself. Thus an integration test was needed in order to test the Linter and all of the pieces it used.
@@ -41,7 +56,31 @@ While the program had many tests for the individual tests, it did not have one f
 ###### Code Snippet
 ![image](https://user-images.githubusercontent.com/80486801/233321892-4b66972e-4078-47dd-9aa1-23dcb6872281.png)
 
-## Bad Code Smell 3
+# Test Case Refactorings
+
+## Test Refactor 1 - Duplication between Tests  
+###### Description   
+Throughout most of our tests for our checks, there was a large amount of code duplication between tests mainly involved with the test setup.    
+
+###### Before Refactoring Snippet:
+
+###### Solution
+ To resolve the code duplication, a new setUpCheckData method was extracted from the duplicated code to allow the tests to make a call to the new method without having to duplicate the 3+ lines of code in each check test.  
+
+###### After Refactoring
+
+## Test Refactor 2 - Too Many Asserts
+###### Description  
+Throughout some of our tests, there were multiple instances of too many asserts being made, indicating the test was doing too much or asserting things were true or false that didn’t necessarily apply to the test.  
+
+###### Before Refactoring Snippet:
+
+###### Solution
+ To fix this, the asserts that weren’t entirely relevant to the test at hand were removed, i.e. an assert to ensure the check name was correct in the linter. Additionally, to fix the large number of asserts in some tests, they were reformulated to assert throughout a loop rather than numerous duplicated calls to assertTrue.
+
+###### After Refactoring  
+
+## Test Refactor 3 - Too Many Asserts  
 ###### Description
 Proportionally, there are too many asserts in these Test Classes for their size. Upon failure, it will be difficult to tell the exact reason for the test's existence and will make readability difficult when refactoring.
 
@@ -54,4 +93,3 @@ Asserts that were not necessary (not increasing code coverage) were removed sinc
 ###### After Refactoring
 ![AfterTooManyAsserts](https://user-images.githubusercontent.com/84500350/233452979-d94eae8b-4737-4a72-8e06-81c7a9aabbdc.PNG)
 ![AfterTooManyAsserts2](https://user-images.githubusercontent.com/84500350/233452935-87f51d8f-f2c5-499d-a618-079962791493.PNG)
-
