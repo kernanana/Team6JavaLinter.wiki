@@ -109,3 +109,13 @@ Both existing and new tests in Singleton pattern tests:
 - EagerSingletonTest_DisplayLineWhenFound
 - LazySingletonTest_hasPassedIsTrue
 - LazySingletonTest_DisplayLineWhenFound
+
+## Test Refactor 4 - Invisible SetUp
+###### Description
+The setUpCheckData() method is used to give properties to the CheckData class without being readily viewable to the tester in case it fails. This makes it difficult to pinpoint where the testing could have gone wrong in case it is the CheckData class.
+
+###### Before Refactoring Snippet
+![InvisibleSetUp](https://user-images.githubusercontent.com/84500350/233458218-2f4dd774-b357-4025-8411-d3061a3be12c.PNG)
+
+
+
