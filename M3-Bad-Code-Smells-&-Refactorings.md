@@ -2,7 +2,7 @@
 ###### Description  
 The subject, observer, concSubject, and concObserver fields in ObserverPattern check are ClassAdapter instance variables that are only set in certain circumstances. When not set, they are null objects without a legitimate home that are checked for in the conditional statements (line 46 & 58).
 
-###### Before Refactoring Snipped:
+###### Before Refactoring Snippet:
 ![BeforeTempField](https://user-images.githubusercontent.com/84500350/233226861-20cb283a-a7fa-4248-90fd-9909bc62c660.PNG)
 
 ###### Solution
@@ -40,3 +40,12 @@ While the program had many tests for the individual tests, it did not have one f
 
 ###### Code Snippet
 ![image](https://user-images.githubusercontent.com/80486801/233321892-4b66972e-4078-47dd-9aa1-23dcb6872281.png)
+
+## Bad Code Smell 3
+####### Description
+Proportionally, there are too many asserts in these Test Classes for their size. Upon failure, it will be difficult to tell the exact reason for the test's existence and will make readability difficult when refactoring.
+
+###### Before Refactoring Snippet
+![BeforeTooManyAsserts](https://user-images.githubusercontent.com/84500350/233450823-c6586a5a-6351-4968-83b2-1027a926a331.PNG)
+
+
