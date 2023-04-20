@@ -12,4 +12,4 @@ Extract class will be used here to give the variables a legitimate home instead.
 ![AfterTempField](https://user-images.githubusercontent.com/84500350/233230869-6f824ce5-6f9d-4ad6-9071-b580b5246128.PNG)
 
 ###### Test Cases  
-The existing test cases for the program ensure that the former functionality is still present.  
+The existing test cases in ObserverPatternTests ensure that the former functionality is still present.  
