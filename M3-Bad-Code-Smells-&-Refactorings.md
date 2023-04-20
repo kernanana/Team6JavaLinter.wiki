@@ -33,3 +33,10 @@ Extracting methods where the code duplication occurred fixed the problem. The JU
 
 ###### Test Cases  
 All relevant test cases still passed after the refactor.
+
+## Integration Test - Linter Class
+###### Description
+While the program had many tests for the individual tests, it did not have one for the Linter class itself. Thus an integration test was needed in order to test the Linter and all of the pieces it used.
+
+###### Code Snippet
+![image](https://user-images.githubusercontent.com/80486801/233321892-4b66972e-4078-47dd-9aa1-23dcb6872281.png)
