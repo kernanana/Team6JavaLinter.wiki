@@ -1,98 +1,100 @@
 # Milestone 3 - Testing Plan
 
 ## Unit Tests
-### AdapterTests
+Our Unit Tests mainly test the functionality of each linter check that has been implemented. Additionally, they cover any smaller class that is used in the linting process such as the class adapters and output writer.  
+#### AdapterTests
 * testLoadBytes()
 * testCreatesAdapter()
 * testClassAdapterHasAllInfo()
 
-### DataClassTests
+#### DataClassTests
 * TestDataClasswithGetters()
 * TestDataClasswithGettersAndSetters()
 * TestDataClasswithOnlyFields()
 * TestNotADataClass() 
 
-### DecoratorPatternTests
+#### DecoratorPatternTests
 * hasPattern()
 * doesntExtend()
 * doesntHaveFieldInstance()
 
-### EqualsHashCodeCheckTests
+#### EqualsHashCodeCheckTests
 * hasEqualsNoHashCode()
 * hasHashCodeNoEquals()
 * hasNeither()
 * hasBoth()
 
-### HollywoodPrincipleTests
+#### HollywoodPrincipleTests
 * testDetectsPattern()
 * testDetectsPatternObserver()
 * testDetectsMultiplePattern()
 * testDetectsNoViolation()
 
-### InformationHidingCheckTests
+#### InformationHidingCheckTests
 * dataClassNotFlagged()
 * noGetterSetters()
 * GetterSetters()
 
-### NamingConventionCheckTests
+#### NamingConventionCheckTests
 * badFields_Methods_FINALS()
 * allGoodNames()
 * badClassName()
 
-### NoFinalizerTests
+#### NoFinalizerTests
 * testDetectsViolation()
 * testDetectsNoViolation()
 
-### ObserverPatternTests
+#### ObserverPatternTests
 * testCreateObserverPatternDetector()
 * testCheckForObserverPattern()
 * testCheckForInvalidObserverPattern()
 
-### RedundantInterfaceTests
+#### RedundantInterfaceTests
 * testCheckRedundantInterfaceFail()
 * testCheckRedundantInterfacePass()
 
-### SingleResponsibilityCheckTests
+#### SingleResponsibilityCheckTests
 * properlyFindsMedian()
 * canUseSelectedAmount()
 * canIdentifyIncorrectClassesWithMedian()
 * canIdentifyIncorrectClassesWithSelectedAmount()
 * doesNotCountPublicMethods()
 
-### SingletonPatternTest
+#### SingletonPatternTest
 * noSingletonExists()
 * EagerSingletonTest()
 * LazySingletonTest()
 
-### StrategyPatternTests
+#### StrategyPatternTests
 * testCreatesAdapter()
 * testDetectsPattern()
 * testDetectsNoPattern()
 
-### OutputWriterTests
+#### OutputWriterTests
 * TestOutputWriterEmptyString()
 * TestOutputWriterPasses()
 * TestOutputWriterWithMessage()
 
 
 ## Integration Tests
-### LinterTests
+Our integration tests cover the interaction between the main linter class and the linter checks that are implemented. Additionally, they cover any correction measures that accompany tests and the presentation of linter check results.  
+#### LinterTests
 * testLinterRedundantInterfaceCheckIntegration()
 * testLinterIOException()
 
-### NamingConventionAutoCorrectTests
+#### NamingConventionAutoCorrectTests
 * nothingToAutoCorrect()
 * badClassNameAutoCorrect()
 * badFields_Methods_FINALS_Autocorrect()
 
-### PresentationTests
+#### PresentationTests
 * TestReinitialize()
 * TestReset()
 * TestCountLines()
 * TestIsPresentingCheck()
 * TestReturnUIMessage()
 
-### UMLParserTest
+#### UMLParserTest
 * parsesPublicConcreteClassAndMethods()
 * parsesAbstractMethodsAndClassesAndPrivateMethodsAndExtensions()
 * parsesInterfaceHasAEnumAndFields()
@@ -101,7 +103,7 @@
 ## Acceptance Tests
 Note: Due to acceptance testing not being a focus of this class, our GUI tests are our only set of acceptance tests to ensure that the use cases can be followed.  
 
-### GUITests
+#### GUITests
 * testSetUpGUIFromConfigFile()
 * testSelectAllChecksButton()
 * testConfirmChecksButton()
