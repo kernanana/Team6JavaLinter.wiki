@@ -24,3 +24,44 @@ Extra features required for an A
 - Output linter results in a report file
 - Accessible through the console
 - Accessible through a friendly UI
+
+## Use Case
+
+###### Name:
+Lint Java Program
+
+###### Actor: 
+Software Engineer
+
+###### Description: 
+Software Engineer checks for good design of their java program
+
+###### Preconditions: 
+User has run linter program in command line.
+
+###### Postconditions: 
+Results have been printed to the console
+
+#### Basic Flow:
+
+1. System prompts user with a list of checks they can perform
+2. User selects checks they would like to perform
+3. System prompts user if they would like to generate a UML
+4. User selects whether they would like to generate a UML
+5. System prompts user for filepath of there .class files
+6. User enters filepath
+7. System displays results of checks
+
+#### Alternate Flow:
+
+###### Step 2: User selects Single Responsibility Check 
+1. System prompts user to select maximum methods
+2. User enters maximum methods Resume Basic Flow at Step 3
+
+###### Step 2: User selects Poor Naming Convention Check
+1. System prompts user if they would like to auto-correct the names of the classes, methods, and fields
+2. User enters answer Resume Basic Flow at Step 3
+
+###### Step 4: User answers that they would like to generate an UML
+1. System prompts for output directory of UML
+2. User enters output directory Resume Basic Flow at Step 5
