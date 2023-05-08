@@ -25,7 +25,7 @@ Extra features required for an A
 - Accessible through the console
 - Accessible through a friendly UI
 
-## Use Case
+## Use Cases
 
 ###### Name:
 Lint Java Program
@@ -44,13 +44,14 @@ Results have been printed to the console
 
 #### Basic Flow:
 
-1. System prompts user with a list of checks they can perform
-2. User selects checks they would like to perform
-3. System prompts user if they would like to generate a UML
-4. User selects whether they would like to generate a UML
-5. System prompts user for filepath of there .class files
-6. User enters filepath
-7. System displays results of checks
+1. User configures and runs the program
+2. System prompts user with a list of checks they can perform
+3. User selects checks they would like to perform
+4. System prompts user if they would like to generate a UML
+5. User selects whether they would like to generate a UML
+6. System prompts user for filepath of there .class files
+7. User enters filepath
+8. System displays results of checks
 
 #### Alternate Flows:
 
