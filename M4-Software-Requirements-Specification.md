@@ -52,7 +52,7 @@ Results have been printed to the console
 6. User enters filepath
 7. System displays results of checks
 
-#### Alternate Flow:
+#### Alternate Flows:
 
 ###### Step 2: User selects Single Responsibility Check 
 1. System prompts user to select maximum methods
