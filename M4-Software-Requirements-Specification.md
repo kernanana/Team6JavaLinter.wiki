@@ -1,12 +1,12 @@
 ### Needs
 - Grading process for CSSE 374 is too slow
 - No automatic linting process for design smells exists
-No automatic identifying process for design pattern exists
-No way to identify design patterns without looking at UML
-Design patterns should be recognized by analyzing code
-System should be easily changeable
-Must satisfy CSSE 374 final project rubric
-Extra features required for an A
+- No automatic identifying process for design pattern exists
+- No way to identify design patterns without looking at UML
+- Design patterns should be recognized by analyzing code
+- System should be easily changeable
+- Must satisfy CSSE 374 final project rubric
+- Extra features required for an A
 
 ### Features
 - Ability to perform cursory style checks
