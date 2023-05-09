@@ -134,7 +134,7 @@ In your IDE find the option to reload Gradle projects, then build the project. I
 Verify that the Gradle scripts have run successfully by the console output as shown in the figure below.
 ![Solution3 2](https://github.com/kernanana/Team6JavaLinter/assets/84500350/b683a1ab-01db-4bc9-ae08-dda320e9ab6c)
 
-#### Additional Tips
+#### Additional Troubleshooting Tips
 - Verify that the minimum system requirements are met for your device
 - Reinstall the program following the steps closely or try an alternate installation method
 
