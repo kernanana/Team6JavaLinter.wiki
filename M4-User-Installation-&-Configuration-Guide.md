@@ -97,7 +97,7 @@ Download the latest version: verify that you have downloaded the latest version 
 ##### Possible Cause 2
 Check system requirements: it is most likely that the incorrect version of your JDK is being used.
 
-##### Solution
+##### Solution 2
 
 ###### Step 1
 Locate the file location that holds the source code for your linter in your IDE.
