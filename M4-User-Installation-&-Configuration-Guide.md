@@ -40,7 +40,7 @@ Unzip and extract the package at a file location that you can access easily usin
 ![Installation1](https://github.com/kernanana/Team6JavaLinter/assets/84500350/8ab02446-43e1-4579-b261-bb8f671700d1)
 
 ###### Step 3
-From the home menu of your IDE, click the option to open an existing project and then select the unzipped Linter File. Though this step will vary depending on your IDE and its version, most IDE’s will allow the option to open a project from an existing file.
+From the home menu of your IDE, click the option to open an existing project and then select the unzipped Linter File. Though this step will vary depending on your IDE and its version, most IDE’s will allow the option to open a project from an existing file. The figure below navigates this process for Intellij.
 ![Installation2](https://github.com/kernanana/Team6JavaLinter/assets/84500350/4bd66fca-e568-48d0-99c6-7f5598dd9154)
 
 ###### Step 4
