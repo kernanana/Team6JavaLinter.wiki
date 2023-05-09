@@ -111,5 +111,72 @@ Select the option to open the project’s ‘Module Settings.’ In Intellij, yo
 Change the JDK responsible for compiling the project to 1.8, then save your changes. In Intellij, select Project to get to the figure below.
 ![Solution2 2](https://github.com/kernanana/Team6JavaLinter/assets/84500350/9a94a6d8-ef78-4889-bb6b-26e0981c681d)
 
+#### Issue 2: Initial Gradle Tasks are not completing/are not building properly.
+
+##### Possible Cause
+Gradle dependencies are not set up correctly
+
+##### Solution
+
+###### Step 1
+In your IDE, find the ‘build.gradle’ file that is  under the root directory
+![Solution3 0](https://github.com/kernanana/Team6JavaLinter/assets/84500350/f3daf2ee-4fee-4540-9d2d-8f3585e26e71)
+
+###### Step 2
+Check to make sure your gradle script matches ours in the figure below. Copy and paste into the .gradle file if need be.
+
+plugins {
+   id 'java'
+}
+
+
+group 'org.example'
+version '1.0-SNAPSHOT'
+
+
+repositories {
+   mavenCentral()
+}
+
+
+if (hasProperty('buildScan')) {
+   buildScan {
+       termsOfServiceUrl = 'https://gradle.com/terms-of-service'
+       termsOfServiceAgree = 'yes'
+   }
+}
+
+
+dependencies {
+   implementation group: 'net.sourceforge.plantuml', name: 'plantuml', version: '8059'
+   implementation group: 'org.yaml', name: 'snakeyaml', version: '2.0'
+
+
+   implementation 'org.ow2.asm:asm:9.2',
+           'org.ow2.asm:asm-tree:9.2',
+           'org.ow2.asm:asm-analysis:9.2',
+           'org.ow2.asm:asm-commons:9.2'
+
+
+   testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.1'
+   testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.1'
+}
+
+
+test {
+   useJUnitPlatform()
+}
+
+###### Step 3
+In your IDE find the option to reload Gradle projects, then build the project. In Intellij, this is done in the right hand ‘Gradle’ tab as shown below.
+![Solution3 1](https://github.com/kernanana/Team6JavaLinter/assets/84500350/156381df-167d-4c00-b1af-558ee9b31e8e)
+
+###### Step 4
+Verify that the Gradle scripts have run successfully by the console output as shown in the figure below.
+![Solution3 2](https://github.com/kernanana/Team6JavaLinter/assets/84500350/b683a1ab-01db-4bc9-ae08-dda320e9ab6c)
+
+#### Additional Tips
+- Verify that the minimum system requirements are met for your device
+- Reinstall the program following the steps closely or try an alternate installation method
 
 
